@@ -34,21 +34,20 @@ public class StadtfuehrungControl {
         	  
     public void leseAusDatei(String typ){
     	try {
-      	if("csv".equals(typ)){
-      		model.leseAusDatei();
+      	
+      		model.leseAusDatei(typ);
       	  		view.zeigeInformationsfensterAn(
       	  	   		"Das Stadtfuehrung wurde gelesen!");
-      		}
-       		else{
-	   			view.zeigeInformationsfensterAn(
-	   				"Noch nicht implementiert!");
-	   		}
+      		
+       		
 		}
 		catch(IOException exc){
+			//exc.printStackTrace();
 			view.zeigeFehlermeldungsfensterAn(
 				"IOException beim Lesen!");
 		}
 		catch(Exception exc){
+			//exc.printStackTrace();
 			view.zeigeFehlermeldungsfensterAn(
 				"Unbekannter Fehler beim Lesen!");
 		}
@@ -56,7 +55,7 @@ public class StadtfuehrungControl {
 		
 	public void schreibeStadtfuehrungenInCsvDatei() {
 		try {
-			model.leseAusDatei();
+			model.schreibeStadtfuehrungenInCsvDatei();
    			view.zeigeInformationsfensterAn(
 	   			"Die Stadtfuehrungen wurden gespeichert!");
 		}	

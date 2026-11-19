@@ -1,13 +1,18 @@
 package business;
 
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import fileCreatorsOumari.ConcreteCreatorCSV;
+import fileCreatorsOumari.ConcreteCreatorTXT;
+import fileCreatorsOumari.ReaderCreatorOumari;
+import fileCreatorsOumari.ReaderProductOumari;
+
 public class StadtfuehrungModel {
 	 private Stadtfuehrung stadtfuehrung;
+	 private ReaderCreatorOumari creator;
+	 private ReaderProductOumari product;
 
 	 public Stadtfuehrung getStadtfuehrung() {
 		 return stadtfuehrung;
@@ -20,17 +25,24 @@ public class StadtfuehrungModel {
 	 public StadtfuehrungModel() {
 	 }
 	 
-	 public void leseAusDatei() throws IOException{
+	 public void leseAusDatei(String typ) throws IOException{
+		 if("csv".equals(typ)) {
+			 creator = new ConcreteCreatorCSV();
+		 }else {
+			 creator = new ConcreteCreatorTXT();
+		 }
+		 	 
+		 
+		 product = creator.factoryMethod();
 		 
 	 
-	      			BufferedReader ein = new BufferedReader(new FileReader("Stadtfuehrung.csv"));
-	      			String[] zeile = ein.readLine().split(";");
+	      			String[] zeile = product.leseAusDatei();
 	      			this.stadtfuehrung = new Stadtfuehrung(zeile[0], 
 	      				Integer.parseInt(zeile[1]), 
 	      				zeile[2], 
 	      				Float.parseFloat(zeile[3]), 
 	      				zeile[4].split("_"));
-	      				ein.close();
+	      				product.schliesseDatei();
 	      	  	
 	 }
 	 
