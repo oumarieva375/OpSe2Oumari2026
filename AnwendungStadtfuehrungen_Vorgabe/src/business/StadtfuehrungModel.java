@@ -3,16 +3,23 @@ package business;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import fileCreatorsOumari.ConcreteCreatorCSV;
 import fileCreatorsOumari.ConcreteCreatorTXT;
 import fileCreatorsOumari.ReaderCreatorOumari;
 import fileCreatorsOumari.ReaderProductOumari;
+import ownUtil.ObservableVonOumari;
+import ownUtil.ObserverVonOumari;
 
-public class StadtfuehrungModel {
+public class StadtfuehrungModel implements ObservableVonOumari{
 	 private Stadtfuehrung stadtfuehrung;
 	 private ReaderCreatorOumari creator;
 	 private ReaderProductOumari product;
+	 
+	 private static StadtfuehrungModel instance;
+	 
+	 private ArrayList<ObserverVonOumari> observer = new ArrayList<ObserverVonOumari>();
 
 	 public Stadtfuehrung getStadtfuehrung() {
 		 return stadtfuehrung;
@@ -20,11 +27,20 @@ public class StadtfuehrungModel {
 
 	 public void setStadtfuehrung(Stadtfuehrung stadtfuehrung) {
 		 this.stadtfuehrung = stadtfuehrung;
+		 this.notifyObserversOumari
+		 ();
 	 }
 
-	 public StadtfuehrungModel() {
+	 private StadtfuehrungModel() {
 	 }
 	 
+	 public static StadtfuehrungModel getInstance(){
+		 if(instance == null) {
+			 instance = new StadtfuehrungModel();
+		 }
+		 return instance;
+		 
+	 }	 
 	 public void leseAusDatei(String typ) throws IOException{
 		 if("csv".equals(typ)) {
 			 creator = new ConcreteCreatorCSV();
@@ -43,6 +59,7 @@ public class StadtfuehrungModel {
 	      				Float.parseFloat(zeile[3]), 
 	      				zeile[4].split("_"));
 	      				product.schliesseDatei();
+	      				this.notifyObserversOumari();
 	      	  	
 	 }
 	 
@@ -54,5 +71,29 @@ public class StadtfuehrungModel {
 				aus.close();
 	   		
 		}
+
+	 @Override
+	 public void addObserverOumari(ObserverVonOumari obs) {
+		// TODO Auto-generated method stub
+		 observer.add(obs);
+		
+	 }
+
+	 @Override
+	 public void removeObserverOumari(ObserverVonOumari obs) {
+		// TODO Auto-generated method stub
+		 
+		 observer.remove(obs);
+		
+	 }
+
+	 @Override
+	 public void notifyObserversOumari() {
+		// TODO Auto-generated method stub
+		 for(ObserverVonOumari obs : observer) {
+			 obs.update();
+		 }
+		
+	 }
 
 }

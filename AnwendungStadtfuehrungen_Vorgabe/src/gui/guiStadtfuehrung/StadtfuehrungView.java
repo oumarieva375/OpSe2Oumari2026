@@ -1,4 +1,4 @@
-package gui;
+package gui.guiStadtfuehrung;
 
 import business.StadtfuehrungModel;
 import javafx.event.ActionEvent;
@@ -54,7 +54,9 @@ public class StadtfuehrungView {
     		primaryStage.setTitle("Verwaltung von Stadtfuehrungen");
     		primaryStage.show();
     		this.initKomponenten();
-		this.initListener();
+    		this.initListener();
+		
+    		
 	}
 	
 	private void initKomponenten(){
@@ -158,7 +160,7 @@ public class StadtfuehrungView {
 	    });
     }
 	
-	private void zeigeStadtfuehrungenAn(){
+	public void zeigeStadtfuehrungenAn(){
 		if(this.model.getStadtfuehrung() != null){
 			txtAnzeige.setText(
 					this.model.getStadtfuehrung().gibStadtfuehrungZurueck(' '));

@@ -1,18 +1,21 @@
-package gui;
+package gui.guiStadtfuehrung;
 
 import java.io.IOException;
 import business.Stadtfuehrung;
 import business.StadtfuehrungModel;
 import javafx.stage.Stage;
+import ownUtil.ObserverVonOumari;
 
-public class StadtfuehrungControl {
+public class StadtfuehrungControl implements ObserverVonOumari{
 	private StadtfuehrungView view;
 	private StadtfuehrungModel model;
 	
 	public StadtfuehrungControl(Stage primaryStage) {
 	
-		this.model = new StadtfuehrungModel();
+		this.model = StadtfuehrungModel.getInstance();
 		this.view =  new StadtfuehrungView(this, this.model, primaryStage);
+		
+		this.model.addObserverOumari(this);
 	}
 	
 	public void nehmeStadtfuehrungAuf(String titel, String identnummer, String kurzbeschreibung, String startuhrzeit, String daten){
@@ -24,7 +27,7 @@ public class StadtfuehrungControl {
    	        Float.parseFloat(startuhrzeit),
     		    daten.split(";"));
     		model.setStadtfuehrung(s);
-    		view.zeigeInformationsfensterAn("Die Stadtfuehrung wurde aufgenommen!");
+    		//view.zeigeInformationsfensterAn("Die Stadtfuehrung wurde aufgenommen!");
        	}
        	catch(Exception exc){
        		view.zeigeFehlermeldungsfensterAn(exc.getMessage());
@@ -36,8 +39,8 @@ public class StadtfuehrungControl {
     	try {
       	
       		model.leseAusDatei(typ);
-      	  		view.zeigeInformationsfensterAn(
-      	  	   		"Das Stadtfuehrung wurde gelesen!");
+      	  		//view.zeigeInformationsfensterAn(
+      	  	   	//	"Das Stadtfuehrung wurde gelesen!");
       		
        		
 		}
@@ -67,6 +70,12 @@ public class StadtfuehrungControl {
 			view.zeigeFehlermeldungsfensterAn(
 				"Unbekannter Fehler beim Speichern!");
 		}
+	}
+
+	@Override
+	public void update() {
+		view.zeigeStadtfuehrungenAn();
+		
 	}
 
 }
