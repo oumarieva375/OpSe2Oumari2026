@@ -1,5 +1,6 @@
 package gui.guiStadttourismus;
    
+import business.Stadtfuehrung;
 import business.StadtfuehrungModel;
 import javafx.event.*;
 import javafx.scene.Scene;
@@ -70,10 +71,15 @@ private StadtfuehrungModel stadtfuehrungenModel;
     }
    
     public void zeigeStadtfuehrungenAn(){
-    		if(this.stadtfuehrungenModel.getStadtfuehrung() != null){
-    			txtAnzeigeStadtfuehrungen.setText(
-    				stadtfuehrungenModel.getStadtfuehrung()
- 				.gibStadtfuehrungZurueck(' '));
+    		if(!this.stadtfuehrungenModel.getStadtfuehrungen().isEmpty()){
+    			//txtAnzeigeStadtfuehrungen.setText(
+    			//	stadtfuehrungenModel.getStadtfuehrung()
+ 				//.gibStadtfuehrungZurueck(' '));
+    			
+    			txtAnzeigeStadtfuehrungen.clear();
+    			for(Stadtfuehrung stadtfuehrung : this.stadtfuehrungenModel.getStadtfuehrungen()) {
+    				txtAnzeigeStadtfuehrungen.appendText(stadtfuehrung.gibStadtfuehrungZurueck(' '));
+    			}
     		}
     		else{
     			zeigeInformationsfensterAn(

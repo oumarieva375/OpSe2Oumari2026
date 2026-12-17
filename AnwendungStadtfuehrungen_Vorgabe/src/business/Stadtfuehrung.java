@@ -15,6 +15,9 @@ public class Stadtfuehrung {
        	this.kurzbeschreibung = kurzbeschreibung;
        	this.startuhrzeit = startuhrzeit;
        	this.daten = daten;
+       	if(daten == null) {
+       		throw new IllegalArgumentException("Fehlermeldung");
+       	}
     }
 
 	public String getTitel() {

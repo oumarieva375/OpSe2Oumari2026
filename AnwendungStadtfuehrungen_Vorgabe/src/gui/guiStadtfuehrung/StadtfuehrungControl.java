@@ -26,7 +26,7 @@ public class StadtfuehrungControl implements ObserverVonOumari{
    	        kurzbeschreibung,
    	        Float.parseFloat(startuhrzeit),
     		    daten.split(";"));
-    		model.setStadtfuehrung(s);
+    		model.addStadtfuehrung(s);
     		//view.zeigeInformationsfensterAn("Die Stadtfuehrung wurde aufgenommen!");
        	}
        	catch(Exception exc){

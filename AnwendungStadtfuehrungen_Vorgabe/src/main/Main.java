@@ -17,5 +17,7 @@ public class Main extends Application {
 	
 	public static void main(String[] args){
 		launch(args);
+		
+		//Testfall:Flusstour,12,Gang entlang des Flusses,9,20270109,20270110
 	}
 }

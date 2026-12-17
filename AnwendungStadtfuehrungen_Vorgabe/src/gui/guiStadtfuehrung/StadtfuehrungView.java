@@ -1,5 +1,6 @@
 package gui.guiStadtfuehrung;
 
+import business.Stadtfuehrung;
 import business.StadtfuehrungModel;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -152,18 +153,20 @@ public class StadtfuehrungView {
 		     	control.leseAusDatei("txt");
 		    }
     	});
-	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
+	    mnItmCsvExport.setOnAction( e ->{
 				control.schreibeStadtfuehrungenInCsvDatei();
-			}	
+				
 	    });
     }
 	
 	public void zeigeStadtfuehrungenAn(){
-		if(this.model.getStadtfuehrung() != null){
-			txtAnzeige.setText(
-					this.model.getStadtfuehrung().gibStadtfuehrungZurueck(' '));
+		if(!this.model.getStadtfuehrungen().isEmpty()){
+			//txtAnzeige.setText(
+					//this.model.getStadtfuehrung().gibStadtfuehrungZurueck(' '));
+			txtAnzeige.clear();
+			for(Stadtfuehrung stadtfuehrung : this.model.getStadtfuehrungen()) {
+				txtAnzeige.appendText(stadtfuehrung.gibStadtfuehrungZurueck(' '));
+			}
 		}
 		else{
 			zeigeInformationsfensterAn("Bisher wurde keine Stadtfuehrung aufgenommen!");

@@ -13,7 +13,7 @@ import ownUtil.ObservableVonOumari;
 import ownUtil.ObserverVonOumari;
 
 public class StadtfuehrungModel implements ObservableVonOumari{
-	 private Stadtfuehrung stadtfuehrung;
+	 private ArrayList<Stadtfuehrung> stadtfuehrungen = new ArrayList<>();
 	 private ReaderCreatorOumari creator;
 	 private ReaderProductOumari product;
 	 
@@ -21,12 +21,14 @@ public class StadtfuehrungModel implements ObservableVonOumari{
 	 
 	 private ArrayList<ObserverVonOumari> observer = new ArrayList<ObserverVonOumari>();
 
-	 public Stadtfuehrung getStadtfuehrung() {
-		 return stadtfuehrung;
-	 }
+	 
 
-	 public void setStadtfuehrung(Stadtfuehrung stadtfuehrung) {
-		 this.stadtfuehrung = stadtfuehrung;
+	 public ArrayList<Stadtfuehrung> getStadtfuehrungen() {
+		return stadtfuehrungen;
+	}
+
+	 public void addStadtfuehrung(Stadtfuehrung stadtfuehrung) {
+		 this.stadtfuehrungen.add(stadtfuehrung);
 		 this.notifyObserversOumari
 		 ();
 	 }
@@ -53,11 +55,11 @@ public class StadtfuehrungModel implements ObservableVonOumari{
 		 
 	 
 	      			String[] zeile = product.leseAusDatei();
-	      			this.stadtfuehrung = new Stadtfuehrung(zeile[0], 
+	      			this.stadtfuehrungen.add( new Stadtfuehrung(zeile[0], 
 	      				Integer.parseInt(zeile[1]), 
 	      				zeile[2], 
 	      				Float.parseFloat(zeile[3]), 
-	      				zeile[4].split("_"));
+	      				zeile[4].split("_")));
 	      				product.schliesseDatei();
 	      				this.notifyObserversOumari();
 	      	  	
@@ -67,7 +69,11 @@ public class StadtfuehrungModel implements ObservableVonOumari{
 			
 				BufferedWriter aus 
 					= new BufferedWriter(new FileWriter("StadtfuehrungenAusgabe.csv", true));
-				aus.write(stadtfuehrung.gibStadtfuehrungZurueck(';'));
+				//aus.write(stadtfuehrung.gibStadtfuehrungZurueck(';'));
+				
+				for(Stadtfuehrung stadtfuehrung : this.stadtfuehrungen) {
+					aus.write(stadtfuehrung.gibStadtfuehrungZurueck(';'));
+				}
 				aus.close();
 	   		
 		}
